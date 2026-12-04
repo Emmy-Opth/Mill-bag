@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1815">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Ricemill bag entries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0c1815;--bg2:#173229;--card:#f7f6f1;--ink:#14231e;--muted:#5d6b64;--line:#d9dbd2;--gold:#e3a72f;--gold-d:#b9811a;--green:#1f6b52;--red:#b3321f}
+  *{box-sizing:border-box}
+  html{font-size:16px}
+  body{margin:0;min-height:100vh;color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;line-height:1.55;
+    background:radial-gradient(900px 500px at 85% -10%,#2b5a49 0,transparent 60%),radial-gradient(700px 500px at -10% 30%,#3a3a1c 0,transparent 55%),linear-gradient(160deg,var(--bg),var(--bg2));background-attachment:fixed;padding:28px 16px 0}
+  .wrap{max-width:680px;margin:0 auto}
+  header{color:#f2efe2;margin-bottom:22px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  header h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.15}
+  header p{margin:6px 0 0;color:#b8c7bf;font-size:.95rem}
+  .hact{display:flex;gap:8px}
+  .hact button{background:rgba(255,255,255,.1);color:#f2efe2;border:1.5px solid rgba(255,255,255,.3);padding:7px 13px;font-size:.85rem}
+  .hact button:hover{background:rgba(255,255,255,.2)}
+  .card{background:var(--card);border-radius:18px;padding:26px 24px;margin-bottom:22px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .card h2{font-size:1.2rem;font-weight:800;margin:0}
+  .formtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+  .bill{background:var(--ink);color:var(--gold);border-radius:12px;padding:8px 16px;text-align:right}
+  .bill small{display:block;color:#b8c7bf;font-size:.72rem;font-weight:500}
+  .bill b{font-size:1.7rem;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+  .field{margin-top:18px}
+  label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px}
+  label .h{font-weight:400;color:var(--muted)}
+  input,select{width:100%;font:inherit;font-size:1.02rem;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;transition:border-color .15s,box-shadow .15s}
+  input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(31,107,82,.18)}
+  .grp{display:flex;gap:8px}
+  .grp>*{min-width:0;flex:1}
+  .grp .w2{flex:2}
+  .vehicle input{text-align:center;text-transform:uppercase;font-weight:600;letter-spacing:.06em}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:5px}
+  .err{color:var(--red);font-weight:600;font-size:.92rem;min-height:1.3em;margin-top:16px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  button{font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;border-radius:10px;padding:11px 20px;border:1.5px solid var(--gold);background:var(--gold);color:#2a1e00;transition:background .15s}
+  button:hover{background:#efb844}
+  button.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+  button.alt:hover{background:rgba(20,35,30,.07)}
+  button.danger{background:transparent;color:var(--red);border-color:var(--red)}
+  button.danger:hover{background:rgba(179,50,31,.08)}
+  button.sm{padding:7px 13px;font-size:.85rem}
+  button:focus-visible,tr[tabindex]:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .headrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .tools{display:flex;gap:8px;flex-wrap:wrap}
+  .scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+  table{border-collapse:collapse;width:100%;font-size:.93rem}
+  th{background:#eceee6;text-align:left;font-size:.82rem;padding:10px 12px}
+  td{padding:11px 12px;border-top:1px solid var(--line);white-space:nowrap}
+  tbody tr[tabindex]{cursor:pointer}
+  tbody tr[tabindex]:hover{background:#f3f1e3}
+  td.num{font-weight:800;color:var(--gold-d);font-variant-numeric:tabular-nums}
+  tfoot td{font-weight:800;background:#eceee6}
+  .empty{padding:22px;text-align:center;color:var(--muted)}
+  #q{margin-bottom:12px}
+  dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  dialog::backdrop{background:rgba(5,12,10,.65);backdrop-filter:blur(3px)}
+  .dbody{padding:24px}
+  .dbody h2{margin:0 0 4px;font-size:1.25rem}
+  dl{display:grid;grid-template-columns:130px 1fr;gap:10px 14px;margin:18px 0}
+  dt{color:var(--muted);font-size:.88rem}
+  dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+  .log{margin:6px 0 14px;padding:0;list-style:none;font-size:.85rem;border-left:3px solid var(--gold);padding-left:12px}
+  .log li{margin-bottom:8px}
+  .log small{color:var(--muted);display:block}
+  .sum{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .sum div{flex:1 1 120px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+  .sum small{display:block;color:var(--muted);font-size:.78rem}
+  .sum b{font-size:1.3rem}
+  #lock{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,var(--bg),var(--bg2))}
+  #lock.on{display:flex}
+  #lock .card{width:min(360px,100%);margin:0;text-align:center}
+  #lock input{text-align:center;letter-spacing:.4em;font-size:1.3rem;margin:16px 0 4px}
+  footer{max-width:680px;margin:30px auto 0;padding:20px 0 26px;text-align:center;color:#b8c7bf;font-size:.9rem;border-top:1px solid rgba(255,255,255,.15)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gold);color:#2a1e00;font-weight:700;padding:11px 20px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:200}
+  .toast.on{opacity:1}
+  @media(max-width:480px){.card{padding:20px 16px}header h1{font-size:1.6rem}dl{grid-template-columns:105px 1fr}}
+  @media print{body{background:#fff}header,footer,.tools,.btns,button{display:none}.card{box-shadow:none}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lockT">
+  <div class="card">
+    <h2 id="lockT" data-i="enterPin"></h2>
+    <input id="lockIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN">
+    <div class="err" id="lockErr" role="alert"></div>
+    <div class="btns" style="justify-content:center"><button id="unlock" data-i="unlock"></button></div>
+  </div>
+</div>
+
+<div id="app">
+<div class="wrap">
+  <header>
+    <div>
+      <h1 data-i="title"></h1>
+      <p data-i="sub"></p>
+    </div>
+    <div class="hact">
+      <button id="lang" type="button" aria-label="Language"></button>
+      <button id="setBtn" type="button" data-i="settings"></button>
+      <button id="lockBtn" type="button" data-i="lock" style="display:none"></button>
+    </div>
+  </header>
+
+  <section class="card" aria-labelledby="ft">
+    <div class="formtop">
+      <h2 id="ft"></h2>
+      <div class="bill"><small data-i="billNo"></small><b id="billNo">0001</b></div>
+    </div>
+    <div class="field"><label><span data-i="date"></span> <span class="h" data-i="dateHint"></span></label><div class="grp" id="dateBox"></div></div>
+    <div class="field"><label for="name" data-i="name"></label><input id="name" list="l_name" autocomplete="off"></div>
+    <div class="field"><label for="jins" data-i="jins"></label><input id="jins" list="l_jins" autocomplete="off"></div>
+    <div class="field"><label for="bora" data-i="bags"></label><input id="bora" type="number" min="0" inputmode="numeric"></div>
+    <div class="field"><label for="wt" data-i="weight"></label>
+      <div class="grp"><input id="wt" class="w2" type="number" min="0" step="any" inputmode="decimal"><select id="unit" aria-label="Unit"><option>Kg</option><option>Qtl</option><option>Ton</option></select></div>
+    </div>
+    <div class="field vehicle"><label><span data-i="vehicle"></span> <span class="h" data-i="vehHint"></span></label>
+      <div class="grp">
+        <select id="vs" class="w2" aria-label="State code"></select>
+        <input id="vd" maxlength="2" placeholder="13" inputmode="numeric" aria-label="District code">
+        <input id="vl" maxlength="3" placeholder="K" aria-label="Series letters">
+        <input id="vn" class="w2" maxlength="4" placeholder="0930" inputmode="numeric" aria-label="4-digit number">
+      </div>
+      <div class="hint" data-i="vehEx"></div>
+    </div>
+    <div class="field"><label data-i="time"></label>
+      <div class="grp"><select id="th" aria-label="Hour"></select><select id="tm" aria-label="Minute"></select><select id="tp" aria-label="AM or PM"><option>AM</option><option>PM</option></select></div>
+    </div>
+    <div class="field"><label for="marfat" data-i="marfat"></label><input id="marfat" list="l_marfat" autocomplete="off"></div>
+    <div class="field"><label for="place" data-i="place"></label><input id="place" list="l_place" autocomplete="off"></div>
+    <div class="field"><label for="unload" data-i="unload"></label><input id="unload" list="l_unload" autocomplete="off"></div>
+    <div class="field"><label for="recv" data-i="recv"></label><input id="recv" list="l_recv" autocomplete="off"></div>
+    <datalist id="l_name"></datalist><datalist id="l_jins"></datalist><datalist id="l_marfat"></datalist><datalist id="l_place"></datalist><datalist id="l_unload"></datalist><datalist id="l_recv"></datalist>
+    <div class="err" id="err" role="alert"></div>
+    <div class="btns"><button id="save"></button><button id="clear" class="alt" type="button" data-i="clear"></button><button id="cancelEdit" class="danger" type="button" data-i="cancelEdit" style="display:none"></button></div>
+  </section>
+
+  <section class="card" aria-labelledby="ht">
+    <div class="headrow">
+      <h2 id="ht"><span data-i="history"></span> (<span id="count">0</span>)</h2>
+      <div class="tools">
+        <button class="alt sm" id="extract" type="button" data-i="extract"></button>
+        <button class="alt sm" id="csv" type="button" data-i="exportCsv"></button>
+        <button class="danger sm" id="wipe" type="button" data-i="delAll"></button>
+      </div>
+    </div>
+    <input id="q" type="search" data-ph="search" aria-label="Search">
+    <div class="scroll">
+      <table><thead><tr><th data-i="name"></th><th data-i="thVeh"></th><th data-i="thDate"></th></tr></thead><tbody id="rows"></tbody></table>
+      <div class="empty" id="empty"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="sumT">
+    <h2 id="sumT" data-i="summary"></h2>
+    <div class="field"><label for="smode" data-i="period"></label>
+      <select id="smode"><option value="d" data-i="daily"></option><option value="m" data-i="monthly"></option></select></div>
+    <div class="field"><div class="grp" id="sBox"></div></div>
+    <div class="field"><label for="sgrp" data-i="groupBy"></label>
+      <select id="sgrp"><option value="jins" data-i="jins"></option><option value="name" data-i="name"></option><option value="veh" data-i="thVeh"></option></select></div>
+    <div class="scroll" style="margin-top:18px"><div id="sres"></div></div>
+  </section>
+
+  <section class="card" aria-labelledby="st">
+    <h2 id="st"><span data-i="savedEx"></span> (<span id="scount">0</span>)</h2>
+    <div class="scroll" style="margin-top:14px">
+      <table><thead><tr><th data-i="thDate"></th><th data-i="thVeh"></th><th data-i="thEntries"></th><th data-i="thBags"></th></tr></thead><tbody id="srows"></tbody></table>
+      <div class="empty" id="sempty" data-i="noSaved"></div>
+    </div>
+  </section>
+</div>
+<footer data-i="footer"></footer>
+</div>
+<dialog id="dlg"><div class="dbody" id="dbody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var K_E="rmbe_entries_v2",K_S="rmbe_saved_v2",K_N="rmbe_next_v2",K_P="rmbe_pin_v1",K_C="rmbe_cfg_v1";
+  var STATES={AN:"Andaman & Nicobar",AP:"Andhra Pradesh",AR:"Arunachal Pradesh",AS:"Assam",BR:"Bihar",CH:"Chandigarh",CG:"Chhattisgarh",DD:"Daman & Diu",DL:"Delhi",DN:"Dadra & Nagar Haveli",GA:"Goa",GJ:"Gujarat",HP:"Himachal Pradesh",HR:"Haryana",JH:"Jharkhand",JK:"Jammu & Kashmir",KA:"Karnataka",KL:"Kerala",LA:"Ladakh",LD:"Lakshadweep",MH:"Maharashtra",ML:"Meghalaya",MN:"Manipur",MP:"Madhya Pradesh",MZ:"Mizoram",NL:"Nagaland",OD:"Odisha",PB:"Punjab",PY:"Puducherry",RJ:"Rajasthan",SK:"Sikkim",TN:"Tamil Nadu",TR:"Tripura",TS:"Telangana",UK:"Uttarakhand",UP:"Uttar Pradesh",WB:"West Bengal"};
+  var MON={en:["January","February","March","April","May","June","July","August","September","October","November","December"],
+           hi:["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"]};
+  var T={
+   en:{title:"Ricemill bag entries",sub:"Inward register for incoming vehicles and bags",newEntry:"New entry",editEntry:"Edit entry",billNo:"Bill no.",
+    date:"Date",dateHint:"(day, month, year)",name:"Name",jins:"Item / type",bags:"Number of bags",weight:"Weight",vehicle:"Vehicle number",vehHint:"(state, district, series, number)",vehEx:"Example: CG 13 K 0930",
+    time:"Time",marfat:"Through (agent)",place:"Place",unload:"Unloaded by",recv:"Receiver",save:"Save entry",update:"Update entry",clear:"Clear form",cancelEdit:"Cancel edit",
+    history:"History",extract:"Extract",exportCsv:"Export CSV",delAll:"Delete all",search:"Search name, vehicle or date",thVeh:"Vehicle",thDate:"Date",
+    savedEx:"Saved extracts",noSaved:"No saved extracts yet.",thEntries:"Entries",thBags:"Bags",summary:"Summary",period:"Period",daily:"Daily",monthly:"Monthly",groupBy:"Group by",
+    thWt:"Weight (Kg)",total:"Total",noPeriod:"No entries for this period.",settings:"Settings",lock:"Lock",operator:"Your name (shown in change history)",curPin:"Current PIN",
+    newPin:"New PIN (4 to 8 digits)",rmPin:"Remove PIN",saveSet:"Save settings",lockNow:"Lock now",pinNote:"The PIN keeps casual users out. It does not encrypt the data stored in this browser.",
+    enterPin:"Enter PIN",unlock:"Unlock",wrongPin:"Wrong PIN.",footer:"All the records are handled under Nitish Agrawal’s supervision",
+    eName:"Enter the name.",eItem:"Enter the item or type.",eBags:"Enter the number of bags.",eWt:"Enter the weight.",eDist:"District code must be 2 digits, for example 13.",eSer:"Series must be 1 to 3 letters, for example K.",eNum:"Vehicle number must be 4 digits, for example 0930.",
+    sSaved:"Entry {n} saved",sUpd:"Entry {n} updated",noChg:"No changes to save",dup:"An entry for the same vehicle and date already exists (No. {n}). Save anyway?",
+    delQ:"Delete entry {n}? Bill numbers are not reused.",delAllQ:"Delete all history on this device? Numbering will continue from the next number.",delSQ:"Delete this saved extract?",
+    nothing:"Nothing to export yet",saveFirst:"Save an entry first",noMatch:"No entries for this date and vehicle.",none:"No entries match your search.",noEntries:"No entries yet. Save the first entry above.",
+    entryT:"Entry {n}",itemT:"Item",time2:"Time",edit:"Edit",del:"Delete entry",close:"Close",delete:"Delete",chgHist:"Change history",created:"Created",edited:"Edited",by:"by",
+    exTitle:"Extract entries",exHelp:"Pick a date and a vehicle to list all its entries for that day.",saveEx:"Save extract",dlCsv:"Download CSV",exSaved:"Extract saved",savedEx1:"Saved extract",
+    pinSet:"PIN saved",pinOff:"PIN removed",pinBad:"PIN must be 4 to 8 digits.",setSaved:"Settings saved",unavailable:"Could not save: browser storage unavailable"},
+   hi:{title:"राइसमिल बोरा प्रविष्टियाँ",sub:"आने वाले वाहनों और बोरों का आवक रजिस्टर",newEntry:"नई प्रविष्टि",editEntry:"प्रविष्टि सुधारें",billNo:"आवक क्रमांक",
+    date:"दिनांक",dateHint:"(दिन, माह, वर्ष)",name:"नाम",jins:"जिन्स",bags:"बोरा संख्या",weight:"वजन",vehicle:"वाहन क्रमांक",vehHint:"(राज्य, जिला, सीरीज़, नंबर)",vehEx:"उदाहरण: CG 13 K 0930",
+    time:"समय",marfat:"मार्फत",place:"स्थान",unload:"अनलोड",recv:"प्राप्तकर्ता",save:"प्रविष्टि सहेजें",update:"प्रविष्टि अपडेट करें",clear:"फॉर्म साफ़ करें",cancelEdit:"सुधार रद्द करें",
+    history:"इतिहास",extract:"निकालें",exportCsv:"CSV निर्यात",delAll:"सब हटाएँ",search:"नाम, वाहन या दिनांक खोजें",thVeh:"वाहन",thDate:"दिनांक",
+    savedEx:"सहेजे गए एक्सट्रैक्ट",noSaved:"अभी कोई एक्सट्रैक्ट नहीं सहेजा गया।",thEntries:"प्रविष्टियाँ",thBags:"बोरे",summary:"सारांश",period:"अवधि",daily:"दैनिक",monthly:"मासिक",groupBy:"समूह के अनुसार",
+    thWt:"वजन (Kg)",total:"कुल",noPeriod:"इस अवधि में कोई प्रविष्टि नहीं।",settings:"सेटिंग्स",lock:"लॉक",operator:"आपका नाम (बदलाव इतिहास में दिखेगा)",curPin:"वर्तमान PIN",
+    newPin:"नया PIN (4 से 8 अंक)",rmPin:"PIN हटाएँ",saveSet:"सेटिंग्स सहेजें",lockNow:"अभी लॉक करें",pinNote:"PIN सामान्य लोगों को रोकता है। यह इस ब्राउज़र में रखे डेटा को एन्क्रिप्ट नहीं करता।",
+    enterPin:"PIN दर्ज करें",unlock:"खोलें",wrongPin:"गलत PIN।",footer:"सभी रिकॉर्ड नितीश अग्रवाल की निगरानी में संभाले जाते हैं",
+    eName:"नाम दर्ज करें।",eItem:"जिन्स दर्ज करें।",eBags:"बोरों की संख्या दर्ज करें।",eWt:"वजन दर्ज करें।",eDist:"जिला कोड 2 अंकों का होना चाहिए, जैसे 13।",eSer:"सीरीज़ 1 से 3 अक्षरों की होनी चाहिए, जैसे K।",eNum:"वाहन नंबर 4 अंकों का होना चाहिए, जैसे 0930।",
+    sSaved:"प्रविष्टि {n} सहेजी गई",sUpd:"प्रविष्टि {n} अपडेट हुई",noChg:"सहेजने के लिए कोई बदलाव नहीं",dup:"इसी वाहन और दिनांक की प्रविष्टि पहले से है (क्रमांक {n})। फिर भी सहेजें?",
+    delQ:"प्रविष्टि {n} हटाएँ? आवक क्रमांक दोबारा उपयोग नहीं होते।",delAllQ:"इस डिवाइस का पूरा इतिहास हटाएँ? क्रमांक अगले नंबर से जारी रहेंगे।",delSQ:"यह सहेजा एक्सट्रैक्ट हटाएँ?",
+    nothing:"निर्यात के लिए अभी कुछ नहीं",saveFirst:"पहले एक प्रविष्टि सहेजें",noMatch:"इस दिनांक और वाहन की कोई प्रविष्टि नहीं।",none:"खोज से कोई प्रविष्टि नहीं मिली।",noEntries:"अभी कोई प्रविष्टि नहीं। ऊपर पहली प्रविष्टि सहेजें।",
+    entryT:"प्रविष्टि {n}",itemT:"जिन्स",time2:"समय",edit:"सुधारें",del:"प्रविष्टि हटाएँ",close:"बंद करें",delete:"हटाएँ",chgHist:"बदलाव का इतिहास",created:"बनाई गई",edited:"सुधारी गई",by:"द्वारा",
+    exTitle:"प्रविष्टियाँ निकालें",exHelp:"दिनांक और वाहन चुनें, उस दिन की सभी प्रविष्टियाँ दिखेंगी।",saveEx:"एक्सट्रैक्ट सहेजें",dlCsv:"CSV डाउनलोड",exSaved:"एक्सट्रैक्ट सहेजा गया",savedEx1:"सहेजा हुआ एक्सट्रैक्ट",
+    pinSet:"PIN सहेजा गया",pinOff:"PIN हटाया गया",pinBad:"PIN 4 से 8 अंकों का होना चाहिए।",setSaved:"सेटिंग्स सहेजी गईं",unavailable:"सहेज नहीं सका: ब्राउज़र स्टोरेज उपलब्ध नहीं"}
+  };
+  var KGF={Kg:1,Qtl:100,Ton:1000};
+  var $=function(i){return document.getElementById(i)};
+  var entries=[],saved=[],cfg={lang:"en",name:""},editNo=null,cur=null,pinRec=null;
+
+  function t(k,v){var s=(T[cfg.lang]&&T[cfg.lang][k])||T.en[k]||k;if(v)for(var x in v)s=s.replace("{"+x+"}",v[x]);return s}
+  function rd(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+  function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast(t("unavailable"));return false}}
+  function p2(n){return (n<10?"0":"")+n}
+  function fmtNo(n){return String(n).padStart(4,"0")}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function toast(m){var e=$("toast");e.textContent=m;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},2400)}
+  function nextNo(){var n=1;try{n=parseInt(localStorage.getItem(K_N),10)||1}catch(e){}entries.forEach(function(x){if(x.no>=n)n=x.no+1});return n}
+  function opts(a){return a.map(function(i){return '<option value="'+i[0]+'">'+i[1]+'</option>'}).join("")}
+  function find(no){return entries.filter(function(x){return x.no===no})[0]}
+  function when(ts){var d=new Date(ts);return p2(d.getDate())+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear()+" "+p2(d.getHours())+":"+p2(d.getMinutes())}
+
+  /* ---------- Date widget (days follow month and year) ---------- */
+  function dateMarkup(p){return '<select id="'+p+'d" aria-label="Day"></select><select id="'+p+'m" class="w2" aria-label="Month">'+opts(MON[cfg.lang].map(function(m,i){return [i+1,m]}))+'</select><select id="'+p+'y" aria-label="Year"></select>'}
+  function dateInit(p,d,m,y){
+    var cy=new Date().getFullYear(),ys=[],i;for(i=cy-3;i<=cy+1;i++)ys.push([i,i]);
+    if(y<cy-3)ys.unshift([y,y]);if(y>cy+1)ys.push([y,y]);
+    $(p+"y").innerHTML=opts(ys);$(p+"m").value=m;$(p+"y").value=y;days(p,d);
+    $(p+"m").onchange=$(p+"y").onchange=function(){days(p)};
+  }
+  function days(p,want){
+    var m=+$(p+"m").value,y=+$(p+"y").value,max=new Date(y,m,0).getDate(),c=want||+$(p+"d").value||1,a=[];
+    for(var i=1;i<=max;i++)a.push([i,p2(i)]);
+    $(p+"d").innerHTML=opts(a);$(p+"d").value=Math.min(c,max);
+  }
+  function dateGet(p){return p2(+$(p+"d").value)+"/"+p2(+$(p+"m").value)+"/"+$(p+"y").value}
+
+  /* ---------- Language ---------- */
+  function applyLang(){
+    document.documentElement.lang=cfg.lang;document.title=t("title");
+    document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.getAttribute("data-i"))});
+    document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.getAttribute("data-ph"))});
+    ["fm","sm","xm"].forEach(function(id){var s=$(id);if(s)for(var i=0;i<12;i++)s.options[i].text=MON[cfg.lang][i]});
+    $("lang").textContent=cfg.lang==="en"?"हिन्दी":"English";
+    setMode();render();renderSummary();
+  }
+  function setMode(){
+    $("ft").textContent=t(editNo?"editEntry":"newEntry");
+    $("save").textContent=t(editNo?"update":"save");
+    $("cancelEdit").style.display=editNo?"":"none";
+    $("billNo").textContent=fmtNo(editNo||nextNo());
+  }
+
+  /* ---------- Form ---------- */
+  function reset(){
+    var n=new Date();editNo=null;
+    dateInit("f",n.getDate(),n.getMonth()+1,n.getFullYear());
+    ["name","jins","bora","wt","vd","vl","vn","marfat","place","unload","recv"].forEach(function(i){$(i).value=""});
+    $("vs").value="CG";$("unit").value="Kg";
+    var h=n.getHours();$("tp").value=h>=12?"PM":"AM";$("th").value=(h%12)||12;$("tm").value=Math.floor(n.getMinutes()/5)*5;
+    $("err").textContent="";setMode();
+  }
+  function validate(){
+    if(!$("name").value.trim())return t("eName");
+    if(!$("jins").value.trim())return t("eItem");
+    if($("bora").value===""||+$("bora").value<0)return t("eBags");
+    if($("wt").value===""||+$("wt").value<=0)return t("eWt");
+    if(!/^\d{2}$/.test($("vd").value))return t("eDist");
+    if(!/^[A-Za-z]{1,3}$/.test($("vl").value))return t("eSer");
+    if(!/^\d{4}$/.test($("vn").value))return t("eNum");
+    return "";
+  }
+  var FIELDS=[["date","date"],["name","name"],["jins","jins"],["bora","bags"],["wtu","weight"],["veh","vehicle"],["time","time"],["marfat","marfat"],["place","place"],["unload","unload"],["recv","recv"]];
+  function val(r,f){return f==="wtu"?r.wt+" "+r.unit:String(r[f])}
+  function save(){
+    var e=validate();$("err").textContent=e;if(e)return;
+    var rec={date:dateGet("f"),name:$("name").value.trim(),jins:$("jins").value.trim(),bora:+$("bora").value,wt:+$("wt").value,unit:$("unit").value,kg:+$("wt").value*KGF[$("unit").value],
+      veh:$("vs").value+" "+$("vd").value+" "+$("vl").value.toUpperCase()+" "+$("vn").value,
+      time:p2(+$("th").value)+":"+p2(+$("tm").value)+" "+$("tp").value,marfat:$("marfat").value.trim(),place:$("place").value.trim(),unload:$("unload").value.trim(),recv:$("recv").value.trim()};
+    var dup=entries.filter(function(x){return x.date===rec.date&&x.veh===rec.veh&&x.no!==editNo})[0];
+    if(dup&&!confirm(t("dup",{n:fmtNo(dup.no)})))return;
+    var backup=JSON.stringify(entries),msg;
+    if(editNo){
+      var old=find(editNo),ch=[];
+      FIELDS.forEach(function(f){var a=val(old,f[0]),b=val(rec,f[0]);if(a!==b)ch.push(t(f[1])+": "+a+" → "+b)});
+      if(!ch.length){toast(t("noChg"));return}
+      rec.no=old.no;rec.log=(old.log||[]).concat([{t:Date.now(),by:cfg.name,a:"e",c:ch}]);
+      entries[entries.indexOf(old)]=rec;msg=t("sUpd",{n:fmtNo(rec.no)});
+    }else{
+      rec.no=nextNo();rec.log=[{t:Date.now(),by:cfg.name,a:"c",c:[]}];entries.push(rec);msg=t("sSaved",{n:fmtNo(rec.no)});
+    }
+    if(!wr(K_E,entries)){entries=JSON.parse(backup);return}
+    if(!editNo){try{localStorage.setItem(K_N,String(rec.no+1))}catch(x){}}
+    toast(msg);reset();render();renderSummary();
+  }
+  function startEdit(no){
+    var r=find(no);if(!r)return;close();editNo=no;
+    var p=r.date.split("/"),v=r.veh.split(" "),tm=r.time.match(/(\d+):(\d+) (AM|PM)/);
+    dateInit("f",+p[0],+p[1],+p[2]);
+    $("name").value=r.name;$("jins").value=r.jins;$("bora").value=r.bora;$("wt").value=r.wt;$("unit").value=r.unit;
+    $("vs").value=v[0];$("vd").value=v[1];$("vl").value=v[2];$("vn").value=v[3];
+    $("th").value=+tm[1];$("tm").value=+tm[2];$("tp").value=tm[3];
+    $("marfat").value=r.marfat;$("place").value=r.place;$("unload").value=r.unload;$("recv").value=r.recv;
+    $("err").textContent="";setMode();window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  /* ---------- Lists, history ---------- */
+  function lists(){
+    ["name","jins","marfat","place","unload","recv"].forEach(function(f){
+      var seen={},o=[];entries.forEach(function(e){var v=(e[f]||"").trim(),k=v.toLowerCase();if(v&&!seen[k]){seen[k]=1;o.push(v)}});
+      $("l_"+f).innerHTML=o.sort().map(function(v){return '<option value="'+esc(v)+'">'}).join("");
+    });
+  }
+  function render(){
+    var q=$("q").value.trim().toLowerCase();
+    var l=entries.slice().reverse().filter(function(r){return !q||(r.name+" "+r.veh+" "+r.date).toLowerCase().indexOf(q)>-1});
+    $("count").textContent=entries.length;
+    $("rows").innerHTML=l.map(function(r){return '<tr tabindex="0" role="button" data-no="'+r.no+'"><td>'+esc(r.name)+'</td><td>'+esc(r.veh)+'</td><td>'+esc(r.date)+'</td></tr>'}).join("");
+    $("empty").style.display=l.length?"none":"block";
+    $("empty").textContent=entries.length?t("none"):t("noEntries");
+    $("scount").textContent=saved.length;
+    $("srows").innerHTML=saved.slice().reverse().map(function(s){return '<tr tabindex="0" role="button" data-sid="'+s.id+'"><td>'+esc(s.date)+'</td><td>'+esc(s.veh)+'</td><td>'+s.items.length+'</td><td>'+s.bags+'</td></tr>'}).join("");
+    $("sempty").style.display=saved.length?"none":"block";
+    lists();
+  }
+
+  /* ---------- Summary ---------- */
+  function renderSummary(){
+    var mode=$("smode").value;$("sd").style.display=mode==="m"?"none":"";
+    var m=p2(+$("sm").value),y=$("sy").value,d=p2(+$("sd").value),key=mode==="m"?m+"/"+y:d+"/"+m+"/"+y;
+    var items=entries.filter(function(e){return mode==="m"?e.date.slice(3)===key:e.date===key});
+    if(!items.length){$("sres").innerHTML='<div class="empty">'+t("noPeriod")+'</div>';return}
+    var g=$("sgrp").value,map={};
+    items.forEach(function(e){var lab=(g==="veh"?e.veh:g==="name"?e.name:e.jins)||"–",k=lab.trim().toLowerCase();var o=map[k]||(map[k]={l:lab,n:0,b:0,k:0});o.n++;o.b+=e.bora;o.k+=e.kg});
+    var rows=Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){return b.k-a.k}),T0=totals(items);
+    $("sres").innerHTML='<table><thead><tr><th>'+t(g==="veh"?"thVeh":g)+'</th><th>'+t("thEntries")+'</th><th>'+t("thBags")+'</th><th>'+t("thWt")+'</th></tr></thead><tbody>'+
+      rows.map(function(o){return '<tr><td>'+esc(o.l)+'</td><td>'+o.n+'</td><td>'+o.b+'</td><td>'+Math.round(o.k*100)/100+'</td></tr>'}).join("")+
+      '</tbody><tfoot><tr><td>'+t("total")+'</td><td>'+items.length+'</td><td>'+T0.bags+'</td><td>'+T0.kg+'</td></tr></tfoot></table>';
+  }
+
+  /* ---------- Pop-ups ---------- */
+  var dlg=$("dlg");
+  function open(html){$("dbody").innerHTML=html;if(!dlg.open)dlg.showModal()}
+  function close(){if(dlg.open)dlg.close()}
+  dlg.addEventListener("click",function(e){if(e.target===dlg)close()});
+
+  function detail(no){
+    var r=find(no);if(!r)return;
+    var rows=[["billNo",fmtNo(r.no)],["date",r.date],["name",r.name],["jins",r.jins],["bags",r.bora],["weight",r.wt+" "+r.unit],["vehicle",r.veh],["time",r.time],["marfat",r.marfat||"–"],["place",r.place||"–"],["unload",r.unload||"–"],["recv",r.recv||"–"]];
+    var log=(r.log||[]).map(function(x){return '<li><b>'+t(x.a==="c"?"created":"edited")+'</b><small>'+when(x.t)+(x.by?" · "+t("by")+" "+esc(x.by):"")+'</small>'+(x.c||[]).map(function(c){return '<div>'+esc(c)+'</div>'}).join("")+'</li>'}).join("");
+    open('<h2>'+t("entryT",{n:fmtNo(r.no)})+'</h2><dl>'+rows.map(function(x){return '<dt>'+t(x[0])+'</dt><dd>'+esc(x[1])+'</dd>'}).join("")+'</dl>'+
+      (log?'<h3 style="font-size:1rem;margin:0 0 8px">'+t("chgHist")+'</h3><ul class="log">'+log+'</ul>':'')+
+      '<div class="btns"><button data-act="edit" data-no="'+r.no+'">'+t("edit")+'</button><button class="danger" data-act="del" data-no="'+r.no+'">'+t("del")+'</button><button class="alt" data-act="close">'+t("close")+'</button></div>');
+  }
+  function totals(items){var b=0,k=0;items.forEach(function(x){b+=x.bora;k+=x.kg});return {bags:b,kg:Math.round(k*100)/100}}
+  function tableHtml(items){
+    var s=totals(items);
+    return '<div class="scroll"><table><thead><tr><th>'+t("billNo")+'</th><th>'+t("name")+'</th><th>'+t("itemT")+'</th><th>'+t("thBags")+'</th><th>'+t("weight")+'</th><th>'+t("time2")+'</th></tr></thead><tbody>'+
+      items.map(function(x){return '<tr><td class="num">'+fmtNo(x.no)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.jins)+'</td><td>'+x.bora+'</td><td>'+x.wt+' '+x.unit+'</td><td>'+esc(x.time)+'</td></tr>'}).join("")+
+      '</tbody><tfoot><tr><td colspan="3">'+t("total")+'</td><td>'+s.bags+'</td><td colspan="2">'+s.kg+' Kg</td></tr></tfoot></table></div>';
+  }
+  function extractDlg(){
+    if(!entries.length){toast(t("saveFirst"));return}
+    var last=entries[entries.length-1],p=last.date.split("/"),vs=[];
+    entries.forEach(function(e){if(vs.indexOf(e.veh)<0)vs.push(e.veh)});
+    open('<h2>'+t("exTitle")+'</h2><div class="hint">'+t("exHelp")+'</div><div class="field"><label>'+t("date")+'</label><div class="grp">'+dateMarkup("x")+'</div></div>'+
+      '<div class="field"><label for="xv">'+t("vehicle")+'</label><select id="xv">'+opts(vs.map(function(v){return [v,v]}))+'</select></div><div id="xres" style="margin-top:18px"></div>');
+    dateInit("x",+p[0],+p[1],+p[2]);$("xv").value=last.veh;
+    ["xd","xm","xy","xv"].forEach(function(i){$(i).addEventListener("change",runExtract)});runExtract();
+  }
+  function runExtract(){
+    var d=dateGet("x"),v=$("xv").value,items=entries.filter(function(e){return e.date===d&&e.veh===v}),s=totals(items);
+    cur={id:Date.now(),date:d,veh:v,items:JSON.parse(JSON.stringify(items)),bags:s.bags,kg:s.kg};
+    if(!items.length){$("xres").innerHTML='<div class="empty">'+t("noMatch")+'</div><div class="btns"><button class="alt" data-act="close">'+t("close")+'</button></div>';return}
+    $("xres").innerHTML=tableHtml(items)+'<div class="btns"><button data-act="saveX">'+t("saveEx")+'</button><button class="alt" data-act="csvX">'+t("dlCsv")+'</button><button class="alt" data-act="close">'+t("close")+'</button></div>';
+  }
+  function viewSaved(id){
+    var s=saved.filter(function(x){return x.id===id})[0];if(!s)return;cur=s;
+    open('<h2>'+t("savedEx1")+'</h2><div class="sum"><div><small>'+t("date")+'</small><b>'+esc(s.date)+'</b></div><div><small>'+t("vehicle")+'</small><b>'+esc(s.veh)+'</b></div></div>'+tableHtml(s.items)+
+      '<div class="btns"><button class="alt" data-act="csvX">'+t("dlCsv")+'</button><button class="danger" data-act="delS" data-sid="'+s.id+'">'+t("delete")+'</button><button class="alt" data-act="close">'+t("close")+'</button></div>');
+  }
+  function csv(name,items){
+    var h=["No","Date","Name","Item","Bags","Weight","Unit","Vehicle","Time","Through","Place","Unloaded by","Receiver"];
+    var L=[h.join(",")].concat(items.map(function(r){return [fmtNo(r.no),r.date,r.name,r.jins,r.bora,r.wt,r.unit,r.veh,r.time,r.marfat,r.place,r.unload,r.recv].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(",")}));
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+L.join("\n")],{type:"text/csv;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+  }
+
+  /* ---------- PIN and settings ---------- */
+  function sha(s){
+    if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")});
+    var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return Promise.resolve("w"+h);
+  }
+  function pinHash(p){return sha("rmbe|"+p)}
+  function lockNow(){if(!pinRec)return;$("lock").classList.add("on");$("app").inert=true;$("lockIn").value="";$("lockErr").textContent="";close();setTimeout(function(){$("lockIn").focus()},50)}
+  function tryUnlock(){pinHash($("lockIn").value).then(function(h){if(pinRec&&h===pinRec.h){$("lock").classList.remove("on");$("app").inert=false}else{$("lockErr").textContent=t("wrongPin");$("lockIn").value=""}})}
+  function checkCur(){return pinRec?pinHash(($("st_cur")||{}).value||"").then(function(h){return h===pinRec.h}):Promise.resolve(true)}
+  function settingsDlg(){
+    open('<h2>'+t("settings")+'</h2><div class="field"><label for="st_name">'+t("operator")+'</label><input id="st_name" value="'+esc(cfg.name)+'" autocomplete="off"></div>'+
+      (pinRec?'<div class="field"><label for="st_cur">'+t("curPin")+'</label><input id="st_cur" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>':'')+
+      '<div class="field"><label for="st_new">'+t("newPin")+'</label><input id="st_new" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>'+
+      '<div class="hint">'+t("pinNote")+'</div><div class="err" id="st_err" role="alert"></div>'+
+      '<div class="btns"><button data-act="saveSet">'+t("saveSet")+'</button>'+(pinRec?'<button class="danger" data-act="rmPin">'+t("rmPin")+'</button><button class="alt" data-act="lockNow">'+t("lockNow")+'</button>':'')+'<button class="alt" data-act="close">'+t("close")+'</button></div>');
+  }
+  function showLockBtn(){$("lockBtn").style.display=pinRec?"":"none"}
+
+  dlg.addEventListener("click",function(e){
+    var b=e.target.closest("[data-act]");if(!b)return;var a=b.getAttribute("data-act");
+    if(a==="close")close();
+    if(a==="edit")startEdit(+b.getAttribute("data-no"));
+    if(a==="del"){var no=+b.getAttribute("data-no");if(confirm(t("delQ",{n:fmtNo(no)}))){entries=entries.filter(function(x){return x.no!==no});wr(K_E,entries);close();render();renderSummary();setMode()}}
+    if(a==="saveX"){saved.push(JSON.parse(JSON.stringify(cur)));if(wr(K_S,saved)){toast(t("exSaved"));close();render()}else saved.pop()}
+    if(a==="csvX")csv("extract-"+cur.date.replace(/\//g,"-")+".csv",cur.items);
+    if(a==="delS"){var id=+b.getAttribute("data-sid");if(confirm(t("delSQ"))){saved=saved.filter(function(x){return x.id!==id});wr(K_S,saved);close();render()}}
+    if(a==="lockNow")lockNow();
+    if(a==="saveSet"){
+      cfg.name=$("st_name").value.trim();var np=$("st_new").value.trim();
+      if(np&&!/^\d{4,8}$/.test(np)){$("st_err").textContent=t("pinBad");return}
+      checkCur().then(function(ok){
+        if(!ok){$("st_err").textContent=t("wrongPin");return}
+        wr(K_C,cfg);
+        if(np)return pinHash(np).then(function(h){pinRec={h:h};wr(K_P,pinRec);showLockBtn();toast(t("pinSet"));close()});
+        toast(t("setSaved"));close();
+      });
+    }
+    if(a==="rmPin"){checkCur().then(function(ok){if(!ok){$("st_err").textContent=t("wrongPin");return}try{localStorage.removeItem(K_P)}catch(x){}pinRec=null;showLockBtn();toast(t("pinOff"));close()})}
+  });
+
+  function rowOpen(e){
+    var tr=e.target.closest("tr[tabindex]");if(!tr)return;
+    if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;
+    e.preventDefault();if(tr.dataset.no)detail(+tr.dataset.no);else viewSaved(+tr.dataset.sid);
+  }
+  ["rows","srows"].forEach(function(i){$(i).addEventListener("click",rowOpen);$(i).addEventListener("keydown",rowOpen)});
+  $("save").addEventListener("click",save);
+  $("clear").addEventListener("click",reset);
+  $("cancelEdit").addEventListener("click",reset);
+  $("q").addEventListener("input",render);
+  $("extract").addEventListener("click",extractDlg);
+  $("csv").addEventListener("click",function(){if(!entries.length){toast(t("nothing"));return}csv("ricemill-bag-entries.csv",entries)});
+  $("wipe").addEventListener("click",function(){
+    if(!entries.length||!confirm(t("delAllQ")))return;
+    try{localStorage.setItem(K_N,String(nextNo()))}catch(x){}
+    entries=[];wr(K_E,entries);render();renderSummary();setMode();
+  });
+  $("lang").addEventListener("click",function(){cfg.lang=cfg.lang==="en"?"hi":"en";wr(K_C,cfg);close();applyLang()});
+  $("setBtn").addEventListener("click",settingsDlg);
+  $("lockBtn").addEventListener("click",lockNow);
+  $("unlock").addEventListener("click",tryUnlock);
+  $("lockIn").addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock()});
+  $("vl").addEventListener("input",function(){this.value=this.value.replace(/[^a-zA-Z]/g,"").toUpperCase()});
+  ["vd","vn"].forEach(function(i){$(i).addEventListener("input",function(){this.value=this.value.replace(/\D/g,"")})});
+
+  /* ---------- Start ---------- */
+  var c0=rd(K_C,{});if(c0.lang)cfg.lang=c0.lang;if(c0.name)cfg.name=c0.name;
+  entries=rd(K_E,[]);saved=rd(K_S,[]);pinRec=rd(K_P,null);
+  $("dateBox").innerHTML=dateMarkup("f");$("sBox").innerHTML=dateMarkup("s");
+  $("vs").innerHTML=opts(Object.keys(STATES).map(function(k){return [k,k+" – "+STATES[k]]}));
+  var hh=[],mm=[],i;for(i=1;i<=12;i++)hh.push([i,p2(i)]);for(i=0;i<60;i+=5)mm.push([i,p2(i)]);
+  $("th").innerHTML=opts(hh);$("tm").innerHTML=opts(mm);
+  var now=new Date();dateInit("s",now.getDate(),now.getMonth()+1,now.getFullYear());
+  ["sd","sm","sy","smode","sgrp"].forEach(function(id){$(id).addEventListener("change",renderSummary)});
+  reset();applyLang();showLockBtn();lockNow();
+
+  /* Home-screen install support (manifest built in the page) */
+  try{
+    var icon="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0c1815"/><path d="M96 36c22 22 32 46 0 120C64 82 74 58 96 36z" fill="#e3a72f"/></svg>');
+    var man={name:"Ricemill bag entries",short_name:"Bag entries",display:"standalone",start_url:location.href.split("#")[0],background_color:"#0c1815",theme_color:"#0c1815",icons:[{src:icon,sizes:"192x192",type:"image/svg+xml"}]};
+    var l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:"application/manifest+json"}));document.head.appendChild(l);
+  }catch(x){}
+})();
+</script>
+</body>
+</html>
